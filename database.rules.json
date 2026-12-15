@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "games": {
+      ".read": "auth != null && auth.token.email == 'kevin@smartventuring.com.au'",
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.token.email == 'kevin@smartventuring.com.au'",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && root.child('games').child($code).child('meta').exists() && root.child('games').child($code).child('state/status').val() != 'ended'",
+            ".validate": "newData.hasChildren(['name', 'joinedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24" },
+            "score": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+            "correct": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "progress": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "totalMs": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "joinedAt": { ".validate": "newData.isNumber()" },
+            "finishedAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

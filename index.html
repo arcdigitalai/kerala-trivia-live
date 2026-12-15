@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerala trivia: play along</title>
+<meta name="theme-color" content="#12322B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body { display: flex; flex-direction: column; align-items: center; padding: 0 16px 40px; }
+header { width: 100%; max-width: 560px; text-align: center; margin: 28px 0 16px; }
+header svg { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto 8px; }
+header h1 { font-size: clamp(32px, 8vw, 46px); }
+header p { margin: 6px 0 0; color: #CFE0D8; font-size: 16px; }
+main { width: 100%; max-width: 560px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 22px 20px 24px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+main .eyebrow { color: #B07A1E; }
+.center { text-align: center; }
+.big { font-size: clamp(30px, 8vw, 40px); margin-bottom: 6px; }
+form { display: grid; gap: 14px; }
+form p { margin: 0; }
+.codein { text-transform: uppercase; letter-spacing: .3em; text-align: center; font-size: 30px; font-weight: 700; }
+.small { font-size: 14px; color: var(--soft); }
+.bar { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; margin-bottom: 14px; }
+.bar i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+.meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); margin-bottom: 8px; }
+.meta b { color: var(--ink); }
+.timer { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; margin-bottom: 16px; }
+.timer i { display: block; height: 100%; width: 100%; background: var(--ok); transition: width .1s linear; }
+.timer.low i { background: var(--bad); }
+.q { font-size: clamp(22px, 5.5vw, 28px); font-family: 'DM Serif Display', Georgia, serif; line-height: 1.2; margin: 0 0 18px; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; min-height: 54px; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--line); background: transparent; color: var(--ink); font-size: 17px; transition: border-color .15s, background .15s; }
+.opt:hover:not(:disabled) { border-color: var(--gold); }
+.opt.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.opt:disabled { cursor: default; }
+.why { margin: 16px 0 0; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--gold) 16%, transparent); font-size: 16px; }
+.why b { display: block; margin-bottom: 2px; }
+.next { margin-top: 16px; width: 100%; min-height: 54px; border: 0; border-radius: 14px; background: var(--gold); color: var(--green); font-weight: 700; font-size: 18px; }
+.next:disabled { opacity: .6; }
+.score { font-family: 'DM Serif Display', Georgia, serif; font-size: 80px; line-height: 1; color: var(--gold); margin: 4px 0; }
+.rank { font-size: 22px; font-weight: 700; margin: 12px 0 4px; }
+.cta { display: block; margin: 18px 0 0; padding: 16px; border-radius: 14px; border: 2px solid var(--line); color: var(--ink); text-decoration: none; text-align: center; }
+.cta b { display: block; font-size: 18px; }
+.dots span { animation: blink 1.4s infinite both; }
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+.count { display: inline-block; margin: 6px 0 14px; padding: 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 18%, transparent); font-weight: 600; }
+.warn { margin: 10px 0 0; font-size: 14px; color: var(--bad); }
+footer { margin-top: 18px; color: var(--mute); font-size: 13px; text-align: center; max-width: 560px; }
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Demo mode: this game only works in this browser.</div>
+<header>
+<svg viewBox="0 0 420 120" aria-hidden="true">
+<circle cx="320" cy="62" r="34" fill="#E0A33A"/>
+<path d="M0 78 Q210 66 420 74 L420 120 L0 120Z" fill="#0A1F1A"/>
+<rect x="0" y="84" width="420" height="36" fill="#1C4339"/>
+<path d="M290 92 L350 92 M300 102 L340 102" stroke="#E0A33A" stroke-width="3" opacity=".5"/>
+<g transform="translate(120 64)"><path d="M0 20 Q70 34 140 20 L132 28 Q70 42 8 28Z" fill="#0A1F1A"/><path d="M18 21 Q30 -6 58 -3 Q88 -6 98 21Z" fill="#0A1F1A"/><rect x="38" y="7" width="7" height="6" fill="#E0A33A"/><rect x="54" y="7" width="7" height="6" fill="#E0A33A"/><rect x="70" y="7" width="7" height="6" fill="#E0A33A"/></g>
+<path d="M40 82 Q46 50 36 22" fill="none" stroke="#0A1F1A" stroke-width="5"/><path d="M36 22 Q14 12 0 26 M36 22 Q24 4 8 2 M36 22 Q52 6 68 10 M36 22 Q58 18 70 34" fill="none" stroke="#0A1F1A" stroke-width="4"/>
+</svg>
+<h1 id="title">Kerala trivia</h1>
+<p id="sub"></p>
+</header>
+<main id="app" aria-live="polite"><p class="center">Loading…</p></main>
+<footer id="foot"></footer>
+<script type="module" src="player.js"></script>
+</body>
+</html>
