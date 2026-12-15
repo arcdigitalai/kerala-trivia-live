@@ -1,10 +1,10 @@
 {
   "rules": {
     "games": {
-      ".read": "auth != null && auth.token.email == 'kevin@smartventuring.com.au'",
+      ".read": "auth != null && auth.token.email == 'kevin@arcdigital.com.au'",
       "$code": {
         ".read": "auth != null",
-        ".write": "auth != null && auth.token.email == 'kevin@smartventuring.com.au'",
+        ".write": "auth != null && auth.token.email == 'kevin@arcdigital.com.au'",
         "players": {
           "$uid": {
             ".write": "auth != null && auth.uid == $uid && root.child('games').child($code).child('meta').exists() && root.child('games').child($code).child('state/status').val() != 'ended'",
